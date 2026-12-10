@@ -27,6 +27,8 @@ class AgeNumber:
 
 
 class User:
+
+    age = AgeNumber()
     
     def __init__(self, name:str, email:str, age:int, gender:str):
         """
@@ -38,8 +40,6 @@ class User:
 
         """
 
-        age = AgeNumber()
-
         self.name = name
         self.email = email
         self.age = age
@@ -49,12 +49,12 @@ class User:
     #getter
     @property
     def name(self) -> str:
-        return self.name
+        return self._name
 
     #setter
     @name.setter
     def name(self,name:str) -> None:
-        self.name = name
+        self._name = name
 
 
     """
@@ -103,8 +103,20 @@ class User:
     def verify_age(age:int) -> bool:
         return age > 0
 
+    # dunder methods -> dunder stands for double underscore (also known as magic methods), Other examples - __enter__ , __exit__ used with python's with for context management, __eq__, __add__, __str__, __repr__ for instance operations, __new__ and __init__ -> __new__ actually creates the instance then __init__ initializes the instance ,so directy using __init__ as consctructor performs __new__ to first create thenn initialize.
+    def __repr__(self):
+        """
+        value}	str(value)
+        {value!s}	str(value)
+        {value!r}	repr(value)
+        {value!a}	ascii(value)
+        
+        """
+        return f"class = {self.__class__.__name__!r}, name = {self.name!r}, email = {self.email!r}, age = {self.age!r}, gender = {self.gender!r}"
 
 
+
+# __name__ -> dunder attribute , other examples -> __dict__, __class__, etc.
 if __name__ == "__main__":
 
     user_json: str = """
@@ -124,5 +136,9 @@ if __name__ == "__main__":
     else:
         usr = User.create_user_dict(user_dao)
         print("User created successfully")
+        print(repr(usr))
+        print(usr) #also prints the __repr__ version if __str__ is not implemented but vice-versa is not true.
+
+    
 
     
